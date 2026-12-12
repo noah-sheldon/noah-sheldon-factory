@@ -1,0 +1,38 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: research
+  factory: knowledge
+  version: 1.0.0
+input:
+  type: instruction
+stages:
+  - id: frame
+    action: define-question-and-scope
+    outputs: [research-plan]
+  - id: collect
+    action: gather-and-log-sources
+    inputs: [research-plan]
+    outputs: [evidence-bundle]
+  - id: assess
+    action: evaluate-source-quality-and-claims
+    inputs: [evidence-bundle]
+    outputs: [assessed-evidence-bundle]
+  - id: synthesise
+    action: answer-question-and-state-uncertainty
+    inputs: [assessed-evidence-bundle]
+    outputs: [research-report]
+  - id: review
+    action: apply-quality-gates
+    inputs: [research-report, assessed-evidence-bundle]
+    gates: [source-reliability, evidence-quality, claim-verification, completeness]
+    outputs: [validated-research-report]
+completion:
+  require: [all_quality_gates_passed, provenance_recorded, uncertainties_disclosed]
+permissions:
+  search_web: true
+  read_repository: true
+  modify_application_code: false
+human_involvement:
+  scope_change: required
+  final_acceptance: recommended

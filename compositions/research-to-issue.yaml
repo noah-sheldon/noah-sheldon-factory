@@ -1,0 +1,23 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: research-to-issue
+  version: 1.0.0
+input:
+  type: instruction
+stages:
+  - id: research
+    factory: knowledge
+    workflow: research
+    outputs: [research-report, evidence-bundle]
+  - id: specification
+    factory: software
+    workflow: prompt-to-issue
+    inputs: [research-report, evidence-bundle]
+    outputs: [implementation-issue]
+completion:
+  require: [knowledge_gates_passed, acceptance_criteria_observable, source_provenance_preserved]
+permissions:
+  create_external_issue: false
+human_involvement:
+  final_issue_acceptance: required

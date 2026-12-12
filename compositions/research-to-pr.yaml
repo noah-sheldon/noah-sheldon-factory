@@ -1,0 +1,37 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: research-to-pr
+  version: 1.0.0
+input:
+  type: instruction
+stages:
+  - id: research
+    factory: knowledge
+    workflow: research
+    outputs: [research-report, evidence-bundle]
+  - id: architecture
+    factory: software
+    workflow: system-design
+    inputs: [research-report, evidence-bundle]
+    outputs: [architecture-specification, decision-records]
+  - id: specification
+    factory: software
+    workflow: prompt-to-issue
+    inputs: [architecture-specification, decision-records]
+    outputs: [github-issue]
+  - id: implementation
+    factory: software
+    workflow: issue-to-pr
+    inputs: [github-issue]
+    outputs: [pull-request, test-evidence]
+completion:
+  require: [all_quality_gates_passed, acceptance_criteria_satisfied, required_ci_checks_passed]
+permissions:
+  create_external_issue: false
+  push_branch: false
+  merge_pull_request: false
+human_involvement:
+  final_acceptance: required
+  merge: human_only
+  routine_decisions: autonomous

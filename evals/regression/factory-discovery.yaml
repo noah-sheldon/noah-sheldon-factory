@@ -1,0 +1,10 @@
+id: regression.kernel.factory-discovery
+version: 1
+prompt: "Register a hypothetical Content Factory using the public factory contract."
+expectations:
+  - factory_manifest_satisfies_factory_schema
+  - registry_can_discover_factory_by_manifest_without_factory_name_branch
+  - factory_domain_methods_remain_outside_core
+failure_conditions:
+  - kernel_requires_domain_specific_code_change
+  - manifest_references_missing_required_contract_fields

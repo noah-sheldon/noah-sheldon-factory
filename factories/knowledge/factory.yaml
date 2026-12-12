@@ -1,0 +1,57 @@
+api_version: factory-os/v1
+
+kind: Factory
+
+metadata:
+  name: knowledge
+  version: 1.0.0
+
+description: >
+  Transform questions, raw information, and uncertainty into verified,
+  actionable knowledge with clear evidence and provenance.
+
+capabilities:
+  - research
+  - investigate
+  - compare
+  - analyse
+  - synthesise
+  - verify
+
+workflows:
+  research: workflows/research.yaml
+  investigate: workflows/investigate.yaml
+  compare: workflows/compare.yaml
+
+skills:
+  directory: skills/
+
+playbooks:
+  directory: playbooks/
+
+constitution:
+  - constitution.md
+
+quality_gates:
+  - evidence-quality
+  - source-reliability
+  - claim-verification
+  - completeness
+
+outputs:
+  - research-report
+  - evidence-bundle
+  - decision-matrix
+  - knowledge-document
+  - fact-check-report
+
+permissions:
+  read_repository: true
+  search_web: true
+  read_user_provided_documents: true
+  modify_application_code: false
+  publish_external_content: false
+
+dependencies:
+  - core
+  - shared

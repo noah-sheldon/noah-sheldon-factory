@@ -1,0 +1,12 @@
+api_version: factory-os/v1
+kind: Project
+metadata:
+  name: example
+  version: 0.1.0
+description: Minimal project context example.
+goals: []
+constraints: []
+architecture_references: []
+domain_glossary: {}
+permissions:
+  inherit_factory_defaults: true

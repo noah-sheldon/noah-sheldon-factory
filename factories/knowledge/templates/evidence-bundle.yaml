@@ -1,0 +1,20 @@
+api_version: factory-os/v1
+kind: EvidenceBundle
+metadata:
+  id: "{{ stable-id }}"
+  created_at: "{{ ISO-8601 }}"
+  task: "{{ task-reference }}"
+claims:
+  - id: C1
+    text: "{{ claim }}"
+    status: supported # supported | disputed | unresolved | refuted
+    evidence: [E1]
+evidence:
+  - id: E1
+    source: "{{ title and URL or repository path }}"
+    source_type: primary # primary | secondary | direct_observation | user_provided
+    published_at: "{{ date or unknown }}"
+    accessed_at: "{{ ISO-8601 }}"
+    supports: [C1]
+    notes: "{{ excerpt location, method, and limits }}"
+contradictions: []

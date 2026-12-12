@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factory-os.dev/schemas/artifact.schema.json",
+  "title": "Factory OS artifact reference",
+  "type": "object",
+  "required": ["api_version", "kind", "id", "type", "status", "created_at", "provenance"],
+  "properties": {
+    "api_version": {"const": "factory-os/v1"},
+    "kind": {"const": "Artifact"},
+    "id": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "status": {"enum": ["draft", "in-review", "validated", "accepted", "superseded"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "content": {"type": "string", "description": "Repository-relative artifact path or approved URI"},
+    "provenance": {
+      "type": "object",
+      "required": ["workflow", "inputs"],
+      "properties": {
+        "workflow": {"type": "string"},
+        "stage": {"type": "string"},
+        "inputs": {"type": "array", "items": {"type": "string"}},
+        "sources": {"type": "array", "items": {"type": "string"}},
+        "runtime": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "quality_gates": {"type": "array", "items": {"type": "object", "required": ["name", "status"], "properties": {"name": {"type": "string"}, "status": {"enum": ["pass", "fail", "inconclusive"]}, "evidence": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}}
+  },
+  "additionalProperties": false
+}

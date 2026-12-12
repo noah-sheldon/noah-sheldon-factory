@@ -1,0 +1,12 @@
+# Local execution artifacts and credentials
+.env
+.env.*
+!.env.example
+.factory-os/
+artifacts/private/
+*.secret
+
+# Common editor and operating-system files
+.DS_Store
+.vscode/
+.idea/

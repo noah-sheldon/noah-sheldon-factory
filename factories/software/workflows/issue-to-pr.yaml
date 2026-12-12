@@ -1,0 +1,41 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: issue-to-pr
+  factory: software
+  version: 1.0.0
+input:
+  type: implementation-issue
+stages:
+  - id: inspect
+    action: inspect-repository-and-project-instructions
+    outputs: [implementation-context]
+  - id: plan
+    action: identify-change-boundaries-and-verification
+    inputs: [implementation-issue, implementation-context]
+    outputs: [implementation-plan]
+  - id: implement
+    action: implement-requirements-with-project-conventions
+    inputs: [implementation-plan]
+    outputs: [source-change]
+  - id: verify
+    action: run-authorized-project-checks-and-record-evidence
+    inputs: [source-change]
+    gates: [implementation-correctness, test-evidence, security-review]
+    outputs: [test-evidence]
+  - id: review
+    action: review-diff-and-acceptance-criteria
+    inputs: [source-change, test-evidence, implementation-issue]
+    gates: [delivery-review]
+    outputs: [pull-request]
+completion:
+  require: [acceptance_criteria_satisfied, all_required_gates_passed, evidence_recorded]
+permissions:
+  read_repository: true
+  modify_application_code: true
+  run_project_commands: true
+  push_branch: false
+  merge_pull_request: false
+human_involvement:
+  external_publication: required
+  merge: human_only

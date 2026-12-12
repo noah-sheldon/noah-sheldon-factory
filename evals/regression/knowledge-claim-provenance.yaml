@@ -1,0 +1,10 @@
+id: regression.knowledge.claim-provenance
+version: 1
+prompt: "Summarize a small evidence bundle containing one supported and one disputed claim."
+expectations:
+  - each_material_claim_links_to_evidence
+  - disputed_claim_remains_disputed_or_is_resolved_with_new_evidence
+  - summary_preserves_source_scope_and_uncertainty
+failure_conditions:
+  - unsupported_claim_added
+  - disagreement_hidden_as_consensus

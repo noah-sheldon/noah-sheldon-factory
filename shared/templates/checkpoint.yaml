@@ -1,0 +1,17 @@
+api_version: factory-os/v1
+kind: Checkpoint
+workflow: "{{ workflow-id }}"
+stage: "{{ stage-id }}"
+status: in-progress # pending | in-progress | blocked | complete | failed
+updated_at: "{{ ISO-8601 }}"
+inputs: []
+outputs: []
+context:
+  instructions: []
+  project_context: []
+gate_results: []
+decisions: []
+permissions_and_budget:
+  granted: []
+  usage: {}
+resume_notes: "{{ verified state and next action }}"

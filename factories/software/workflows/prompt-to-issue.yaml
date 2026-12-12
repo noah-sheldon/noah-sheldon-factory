@@ -1,0 +1,34 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: prompt-to-issue
+  factory: software
+  version: 1.0.0
+input:
+  type: instruction
+stages:
+  - id: understand
+    action: extract-outcome-users-and-constraints
+    outputs: [requirements-draft]
+  - id: investigate
+    factory: knowledge
+    workflow: investigate
+    inputs: [requirements-draft]
+    outputs: [verified-context]
+  - id: specify
+    action: define-scope-acceptance-and-open-questions
+    inputs: [requirements-draft, verified-context]
+    outputs: [implementation-issue]
+  - id: review
+    action: check-issue-readiness
+    inputs: [implementation-issue]
+    gates: [requirements-complete]
+    outputs: [ready-implementation-issue]
+completion:
+  require: [acceptance_criteria_observable, dependencies_identified, scope_bounded]
+permissions:
+  read_repository: true
+  modify_application_code: false
+  create_external_issue: false
+human_involvement:
+  priority_and_scope_approval: required

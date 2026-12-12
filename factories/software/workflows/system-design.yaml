@@ -1,0 +1,32 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: system-design
+  factory: software
+  version: 1.0.0
+input:
+  type: system-requirements
+stages:
+  - id: context
+    action: inspect-system-and-constraints
+    outputs: [architecture-context]
+  - id: options
+    factory: knowledge
+    workflow: compare
+    inputs: [system-requirements, architecture-context]
+    outputs: [decision-matrix]
+  - id: design
+    action: define-boundaries-data-flows-and-failure-modes
+    inputs: [architecture-context, decision-matrix]
+    outputs: [architecture-specification]
+  - id: record
+    action: document-consequential-decisions
+    inputs: [architecture-specification]
+    outputs: [decision-record]
+completion:
+  require: [constraints_addressed, tradeoffs_documented, migration_and_failure_modes_considered]
+permissions:
+  read_repository: true
+  modify_application_code: false
+human_involvement:
+  architecture_acceptance: required

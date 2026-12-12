@@ -1,0 +1,33 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: investigate
+  factory: knowledge
+  version: 1.0.0
+input:
+  type: investigation-question
+stages:
+  - id: define
+    action: define-claims-and-evidence-needed
+    outputs: [investigation-plan]
+  - id: inspect
+    action: inspect-repositories-documents-or-systems
+    inputs: [investigation-plan]
+    outputs: [observation-log]
+  - id: verify
+    action: corroborate-observations-and-resolve-contradictions
+    inputs: [observation-log]
+    outputs: [evidence-bundle]
+  - id: report
+    action: explain-findings-and-limitations
+    inputs: [evidence-bundle]
+    gates: [evidence-quality, claim-verification, completeness]
+    outputs: [investigation-report]
+completion:
+  require: [claims_linked_to_evidence, limitations_disclosed]
+permissions:
+  read_repository: true
+  search_web: true
+  modify_application_code: false
+human_involvement:
+  consequential_scope_change: required

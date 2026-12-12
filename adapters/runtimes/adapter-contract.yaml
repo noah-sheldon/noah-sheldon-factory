@@ -1,0 +1,16 @@
+api_version: factory-os/v1
+kind: RuntimeAdapterContract
+required_capabilities:
+  - load_instruction_hierarchy
+  - select_workflow_stage
+  - read_and_write_artifacts
+  - record_checkpoint
+  - report_tool_and_gate_results
+required_declarations:
+  - permission_enforcement
+  - supported_integrations
+  - context_limits
+  - resume_behavior
+conformance:
+  evaluation_directory: evals/cross-factory/
+  unsupported_capabilities_must_be_reported: true

@@ -1,0 +1,36 @@
+api_version: factory-os/v1
+
+kind: FactoryOS
+
+metadata:
+  name: factory-os
+  version: 0.1.0
+
+description: >
+  A portable system for defining, governing, executing, and improving expert
+  work through composable domain factories and replaceable runtime adapters.
+
+discovery:
+  factories_directory: factories/
+  manifest: factory.yaml
+
+instruction_hierarchy:
+  - constitution/
+  - factory-constitution
+  - project-context
+  - workflow-and-playbook
+  - selected-skills
+  - task-intent
+
+contracts:
+  factory_schema: core/registry/factory.schema.json
+  workflow_schema: shared/schemas/workflow.schema.json
+  artifact_schema: shared/schemas/artifact.schema.json
+
+factories:
+  - knowledge
+  - software
+
+phases:
+  current: 1
+  roadmap: docs/roadmap.md

@@ -1,0 +1,23 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: research-to-architecture
+  version: 1.0.0
+input:
+  type: architecture-question
+stages:
+  - id: research
+    factory: knowledge
+    workflow: research
+    outputs: [research-report, evidence-bundle]
+  - id: design
+    factory: software
+    workflow: system-design
+    inputs: [architecture-question, research-report, evidence-bundle]
+    outputs: [architecture-specification, decision-record]
+completion:
+  require: [evidence_provenance_preserved, tradeoffs_documented, human_architecture_acceptance]
+permissions:
+  modify_application_code: false
+human_involvement:
+  architecture_acceptance: required

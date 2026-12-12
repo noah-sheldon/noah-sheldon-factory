@@ -1,0 +1,61 @@
+api_version: factory-os/v1
+
+kind: Factory
+
+metadata:
+  name: software
+  version: 1.0.0
+
+description: >
+  Transform requirements and verified knowledge into working, maintainable,
+  tested software and reviewable delivery artifacts.
+
+capabilities:
+  - specify
+  - design
+  - implement
+  - debug
+  - review
+  - deliver
+
+workflows:
+  prompt-to-issue: workflows/prompt-to-issue.yaml
+  issue-to-pr: workflows/issue-to-pr.yaml
+  system-design: workflows/system-design.yaml
+
+skills:
+  directory: skills/
+
+playbooks:
+  directory: playbooks/
+
+constitution:
+  - constitution.md
+
+quality_gates:
+  - requirements-complete
+  - implementation-correctness
+  - test-evidence
+  - security-review
+  - delivery-review
+
+outputs:
+  - implementation-issue
+  - architecture-specification
+  - decision-record
+  - pull-request
+  - test-evidence
+  - code-review
+
+permissions:
+  read_repository: true
+  modify_application_code: true
+  run_project_commands: true
+  create_external_issue: false
+  push_branch: false
+  merge_pull_request: false
+
+dependencies:
+  - core
+  - shared
+  - knowledge

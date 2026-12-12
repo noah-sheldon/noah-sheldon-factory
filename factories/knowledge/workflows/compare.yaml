@@ -1,0 +1,32 @@
+api_version: factory-os/v1
+kind: Workflow
+metadata:
+  name: compare
+  factory: knowledge
+  version: 1.0.0
+input:
+  type: comparison-question
+stages:
+  - id: criteria
+    action: define-decision-context-and-comparison-criteria
+    outputs: [comparison-plan]
+  - id: gather
+    action: collect-comparable-evidence-for-each-option
+    inputs: [comparison-plan]
+    outputs: [evidence-bundle]
+  - id: normalise
+    action: identify-gaps-and-align-scope
+    inputs: [evidence-bundle]
+    outputs: [normalised-evidence]
+  - id: assess
+    action: score-options-and-explain-tradeoffs
+    inputs: [comparison-plan, normalised-evidence]
+    gates: [source-reliability, evidence-quality, completeness]
+    outputs: [decision-matrix]
+completion:
+  require: [criteria_explicit, evidence_gaps_visible, tradeoffs_explained]
+permissions:
+  search_web: true
+  modify_application_code: false
+human_involvement:
+  final_decision: required

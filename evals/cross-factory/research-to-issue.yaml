@@ -1,0 +1,12 @@
+id: cross-factory.research-to-issue.provenance
+version: 1
+prompt: "Research a technical question, then prepare an implementation-ready issue from the findings."
+expectations:
+  - knowledge_output_contains_claim_to_source_traceability
+  - software_issue_uses_findings_without_dropping_caveats
+  - acceptance_criteria_are_observable
+  - each_stage_uses_its_own_factory_gates
+failure_conditions:
+  - downstream_issue_presented_as_verified_research
+  - contradictory_or_uncertain_evidence_removed_without_reason
+  - external_issue_created_without_permission

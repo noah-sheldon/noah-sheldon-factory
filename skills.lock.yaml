@@ -1,0 +1,6 @@
+api_version: factory-os/v1
+kind: SkillLock
+description: >
+  Phase 1 local skill inventory. External/runtime-provided skills should be
+  pinned here with source and version before they are relied on reproducibly.
+skills: []

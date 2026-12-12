@@ -1,0 +1,20 @@
+api_version: factory-os/v1
+kind: Factory
+metadata:
+  name: replace-with-factory-name
+  version: 0.1.0
+description: Replace with the factory responsibility and intended outputs.
+capabilities: []
+workflows: {}
+skills:
+  directory: skills/
+playbooks:
+  directory: playbooks/
+constitution:
+  - constitution.md
+quality_gates: []
+outputs: []
+permissions: {}
+dependencies:
+  - core
+  - shared
