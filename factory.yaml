@@ -27,10 +27,6 @@ contracts:
   workflow_schema: shared/schemas/workflow.schema.json
   artifact_schema: shared/schemas/artifact.schema.json
 
-factories:
-  - knowledge
-  - software
-
 phases:
   current: 1
   roadmap: docs/roadmap.md
